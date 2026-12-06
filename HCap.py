@@ -42,7 +42,7 @@ def handicap(grades=('Limit', 'E', 'D', 'C', 'B', 'Scratch'), speed=(29.5,32.0, 
         
         group_label[x] = str(timedelta(
             seconds=round(((race_dist-merge_dist) / (speed[0] / 3600))/5)*5) - timedelta(
-            seconds=round(((race_dist-merge_dist) / (speed[x] / 3600))/1)*1))
+            seconds=round(((race_dist-merge_dist) / (speed[x] / 3600))/5)*5))
 
         race_distance[x] = race_dist
         merge_point[x] = race_dist-merge_dist
@@ -65,7 +65,7 @@ def handicap(grades=('Limit', 'E', 'D', 'C', 'B', 'Scratch'), speed=(29.5,32.0, 
         a = datetime.strptime(group_label[-1], "%H:%M:%S")- datetime.strptime(group_label[x], "%H:%M:%S")
         b = timedelta(
             seconds=round(((race_dist-merge_dist) / (speed[0] / 3600))/5)*5) - timedelta(
-            seconds=round(((race_dist-merge_dist) / (speed[x] / 3600))/1)*1)
+            seconds=round(((race_dist-merge_dist) / (speed[x] / 3600))/5)*5)
         
         cross_check[x]=  a.total_seconds() + b.total_seconds()
         
